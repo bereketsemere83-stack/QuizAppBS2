@@ -13,6 +13,21 @@
         android:layout_height="55dp"
         android:gravity="center"
         android:text="Score:  +  10/"
-        android:textSize="30dp" />
+        android:textSize="25dp"
+        android:padding="10dp"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="29dp" />
+
+    <Button
+        android:id="@+id/EmailBTN"
+        android:layout_width="374dp"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:padding="10dp"
+        android:textSize="20dp"
+        android:text="EMAIL SCORE"
+        tools:layout_editor_absoluteX="21dp"
+        tools:layout_editor_absoluteY="111dp" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

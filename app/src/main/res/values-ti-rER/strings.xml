@@ -15,5 +15,8 @@
 <string name="q8_prompt">እዚ ናይ ሱዳን ባንዴራ እዩ።</string>
 <string name="q9_prompt">እዚ ናይ ስጳኛ ባንዴራ እዩ።</string>
 <string name="q10_prompt">እዚ ናይ ኮንጎ ባንዴራ እዩ።</string>
+    <string name="score_TV">ነጥቢ።</string>
+
+
 
 </resources>

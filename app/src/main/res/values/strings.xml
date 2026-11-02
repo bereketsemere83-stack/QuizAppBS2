@@ -16,4 +16,5 @@
 <string name="q8_prompt">This is the flag of Sudan.</string>
 <string name="q9_prompt">This is the flag of Spain.</string>
 <string name="q10_prompt">This is the flag of Congo.</string>
+    <string name="score_TV">Score።</string>
 </resources>
