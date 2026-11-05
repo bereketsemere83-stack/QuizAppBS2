@@ -7,7 +7,6 @@
 
 
 
-
     <ImageView
         android:id="@+id/flagIV"
         android:layout_width="300dp"

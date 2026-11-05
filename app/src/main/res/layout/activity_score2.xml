@@ -1,30 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ScoreActivity2">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="You are Done "
+        android:textSize="30sp"
+        android:textColor="@color/black"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/scoreTV"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:padding="10dp"
-        android:text="Score:  +  10/"
-        android:textSize="25dp"
-        tools:layout_editor_absoluteX="-16dp"
-        tools:layout_editor_absoluteY="41dp" />
+        android:text="0/10"
+        android:textSize="30sp"
+        android:padding="20dp" />
 
     <Button
         android:id="@+id/EmailBTN"
-        android:layout_width="414dp"
-        android:layout_height="62dp"
-        android:text="EMAIL SCORE"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="123dp" />
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=" SEND TO YOUR EMAIL"
+        android:textStyle="bold"
+        android:textSize="20dp" />
 
+    <Button
+        android:id="@+id/startOverBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="START OVER"
+        android:textSize="20sp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
