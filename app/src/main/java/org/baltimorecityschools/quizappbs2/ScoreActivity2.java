@@ -32,11 +32,8 @@ public class ScoreActivity2 extends AppCompatActivity {
         score = 0;
 
         incomingIntent = getIntent();
-
         score = incomingIntent.getIntExtra("score", 0);
-
-        scoreMessage = "SCORE: " + score + "/10";
-
+        scoreMessage = "SCORE: " + score + " /10";
         scoreTV.setText(scoreMessage);
 
 
@@ -46,20 +43,19 @@ public class ScoreActivity2 extends AppCompatActivity {
             public void onClick(View v) {
 
                 String[] addresses = {""};
-                String subject = "Flag Quiz Score";
-                String body = "My Flag Quiz score is " + score + "/10";
+                String subject = getString(R.string.email_subject);
+                String body = getString(R.string.email_body) + score + " /10";
                 composeEmail(addresses, subject, body);
             }
         });
 
 
+
+
+
         startOverBTN.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-
-                Intent restartIntent =
-                        new Intent(ScoreActivity2.this, MainActivity.class);
-
+            public void onClick(View v) {Intent restartIntent = new Intent(ScoreActivity2.this, MainActivity.class);
                 startActivity(restartIntent);
             }
         });

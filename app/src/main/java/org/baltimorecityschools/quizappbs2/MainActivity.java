@@ -1,11 +1,15 @@
 package org.baltimorecityschools.quizappbs2;
+import static android.content.Context.MODE_PRIVATE;
+
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.Image;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,8 +22,11 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.color.utilities.Score;
 
 public class MainActivity extends AppCompatActivity {
+    SharedPreferences mySP;
+    SharedPreferences.Editor mySpEditor;
 
     // 1. Declare all variable
+
     Button trueBTN, falseBTN, submitBTN;
     TextView questionTV;
     int score;
@@ -29,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
     int questionNumber;
     Question[] questions;
     ImageView flagIV;
+    LinearLayout mainScreen;
 
 
     @SuppressLint("MissingInflatedId")
@@ -37,7 +45,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // initialize my share preferences object
+        mySP = getSharedPreferences(spFilename, MODE_PRIVATE);
+        mySpEditor = mySP.edit();
+
         // 2. Initialize variables & inflate UI elements
+        mainScreen = (LinearLayout) findViewById(R.id.mainScreen);
         trueBTN = (Button) findViewById(R.id.trueBTN);
         falseBTN = (Button) findViewById(R.id.falseBTN);
         submitBTN = (Button) findViewById(R.id.SubmitBTN);
@@ -57,8 +70,6 @@ public class MainActivity extends AppCompatActivity {
         q8 = new Question(getString(R.string.q8_prompt), false, R.drawable.southafrica);
         q9 = new Question(getString(R.string.q9_prompt), false, R.drawable.india);
         q10 = new Question(getString(R.string.q10_prompt), true, R.drawable.congo);
-
-
 
 
 
