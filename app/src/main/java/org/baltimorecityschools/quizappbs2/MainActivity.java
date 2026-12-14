@@ -12,6 +12,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Context;
+import android.util.Log;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,10 +29,12 @@ import com.google.android.material.color.utilities.Score;
 public class MainActivity extends AppCompatActivity {
     SharedPreferences mySP;
     SharedPreferences.Editor mySpEditor;
+    final String spFilename = "quizPreferences";
+
 
     // 1. Declare all variable
 
-    Button trueBTN, falseBTN, submitBTN;
+    Button trueBTN, falseBTN, submitBTN, redBTN, blueBTN;
     TextView questionTV;
     int score;
     Question q1, q2, q3, q4, q5, q6, q7, q8, q9, q10;
@@ -48,9 +55,14 @@ public class MainActivity extends AppCompatActivity {
         // initialize my share preferences object
         mySP = getSharedPreferences(spFilename, MODE_PRIVATE);
         mySpEditor = mySP.edit();
+        int savedColor = mySP.getInt("BACKGROUND", R.color.white);
+
 
         // 2. Initialize variables & inflate UI elements
         mainScreen = (LinearLayout) findViewById(R.id.mainScreen);
+        mainScreen.setBackgroundColor(getColor(savedColor));
+        redBTN = (Button) findViewById(R.id.redBTN);
+        blueBTN = (Button) findViewById(R.id.blueBTN);
         trueBTN = (Button) findViewById(R.id.trueBTN);
         falseBTN = (Button) findViewById(R.id.falseBTN);
         submitBTN = (Button) findViewById(R.id.SubmitBTN);
@@ -83,6 +95,28 @@ public class MainActivity extends AppCompatActivity {
 
 
                 // 3. Do stuff
+
+        redBTN = (Button) findViewById(R.id.redBTN);
+        blueBTN = (Button) findViewById(R.id.blueBTN);
+
+        redBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mainScreen.setBackgroundColor(getColor(R.color.red));
+                mySpEditor.putInt("BACKGROUND",R.color.red);
+                mySpEditor.apply();
+            }
+        });
+
+        blueBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                mainScreen.setBackgroundColor(getColor(R.color.blue));
+                mySpEditor.putInt("BACKGROUND", R.color.blue);
+                mySpEditor.apply();
+            }
+        });
+
         // 3a. when the user clicks the True button,
         trueBTN.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -132,6 +166,12 @@ public class MainActivity extends AppCompatActivity {
 
                 }
                 else {
+                        try {
+                            saveScore();
+                        } catch (IOException e) {
+                            Log.d("ERROR", "Score was not saved");
+                        }
+
                     Intent goTOScoreIntent = new Intent(MainActivity.this, ScoreActivity2.class);
                     goTOScoreIntent.putExtra("score", score);
                     startActivity(goTOScoreIntent);
@@ -142,7 +182,18 @@ public class MainActivity extends AppCompatActivity {
         });
 
     }
+    protected void saveScore() throws IOException {
 
+        FileOutputStream fOut =
+                openFileOutput("scores.txt", Context.MODE_APPEND);
+
+        String scoreText = "Score: " + score + "/10\n";
+
+        fOut.write(scoreText.getBytes());
+
+        fOut.close();
+    }
+    
 }
 
 

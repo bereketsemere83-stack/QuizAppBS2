@@ -10,7 +10,6 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
 
 
-
     <ImageView
         android:id="@+id/flagIV"
         android:layout_width="300dp"
@@ -51,6 +50,17 @@
         android:text="@string/next_btn"
         android:textSize="25dp" />
 
+    <Button
+        android:id="@+id/redBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="RED" />
+
+    <Button
+        android:id="@+id/blueBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BLUE" />
 
 
 </LinearLayout>
