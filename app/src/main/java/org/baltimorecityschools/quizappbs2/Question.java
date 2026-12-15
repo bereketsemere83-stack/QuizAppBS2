@@ -8,7 +8,7 @@ public class Question {
     private int image;
 
 
-    // 2. Default constructor
+    // 2. Default constructor`
     public Question() {
         questionprompt = "Unknown";
         correctAns = false;
@@ -27,6 +27,7 @@ public class Question {
     // 4a. Getter methods
 
     public String getquestionprompt() {
+
         return questionprompt;
     }
 
