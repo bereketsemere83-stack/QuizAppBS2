@@ -3,21 +3,34 @@ package org.baltimorecityschools.quizappbs2;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
 public class ScoreActivity2 extends AppCompatActivity {
 
-    TextView scoreTV;
+    TextView scoreTV, messageTV;
     Button EmailBTN;
+    HighScoreEntry highScore;
 
     int score;
-    String scoreMessage;
+    String scoreMessage, name;
     Intent incomingIntent;
-    Button startOverBTN;
+    Button startOverBTN, sendBTN, retrieveBTN;
+    EditText nameET;
+    FirebaseDatabase database;
+    DatabaseReference myRef;
+
 
 
     @Override
@@ -28,7 +41,12 @@ public class ScoreActivity2 extends AppCompatActivity {
 
         scoreTV = (TextView) findViewById(R.id.scoreTV);
         EmailBTN = (Button) findViewById(R.id.EmailBTN);
-        startOverBTN = (Button) findViewById(R.id.startOverBTN);
+        sendBTN = (Button) findViewById(R.id.sendBTN);
+        nameET = (EditText) findViewById(R.id.nameET);
+
+
+
+
         score = 0;
 
         incomingIntent = getIntent();
@@ -46,21 +64,31 @@ public class ScoreActivity2 extends AppCompatActivity {
                 String subject = getString(R.string.email_subject);
                 String body = getString(R.string.email_body) + score + " /10";
                 composeEmail(addresses, subject, body);
+
             }
         });
 
 
-
-
-
-        startOverBTN.setOnClickListener(new View.OnClickListener() {
+        sendBTN.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {Intent restartIntent = new Intent(ScoreActivity2.this, MainActivity.class);
-                startActivity(restartIntent);
-            }
-        });
-    }
+            public void onClick(View v) {
 
+                database = FirebaseDatabase.getInstance();
+                name = nameET.getText().toString();
+                highScore = new HighScoreEntry(name,score);
+                myRef = database.getReference("message");
+                myRef.setValue(highScore);
+
+
+
+            }
+
+        });
+
+
+
+
+    }
 
 
     public void composeEmail(String[] addresses, String subject, String body) {

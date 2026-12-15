@@ -1,3 +1,5 @@
+package org.baltimorecityschools.quizappbs2;
+
 public class HighScoreEntry {
     private String Name;
     private int Score;
@@ -33,9 +35,6 @@ public class HighScoreEntry {
 
     @Override
     public String toString() {
-        return "HighScoreEntry{" +
-                "Name='" + Name + '\'' +
-                ", Score=" + Score +
-                '}';
+        return Name + " - " + Score;
     }
 }

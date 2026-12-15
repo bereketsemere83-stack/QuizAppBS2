@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1087623149290",
+    "firebase_url": "https://quizappbs2-default-rtdb.firebaseio.com",
+    "project_id": "quizappbs2",
+    "storage_bucket": "quizappbs2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1087623149290:android:b13f2c82625629471fc993",
+        "android_client_info": {
+          "package_name": "org.baltimorecityschools.quizappbs2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAv5jbtU5Dz0va9M09uzY21DMuYtjqKhEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
