@@ -76,16 +76,20 @@ public class ScoreActivity2 extends AppCompatActivity {
                 database = FirebaseDatabase.getInstance();
                 name = nameET.getText().toString();
                 highScore = new HighScoreEntry(name,score);
-                myRef = database.getReference("message");
-                myRef.setValue(highScore);
+                myRef = database.getReference("highScore");
+                //myRef.setValue(highScore);
+                //Get an automatically generated "key" for the customer
+                String key = myRef.push().getKey();
+                //Add the customer to the datbase with the newly generated key
+                myRef.child(key).setValue(highScore);
+
+
 
 
 
             }
 
         });
-
-
 
 
     }

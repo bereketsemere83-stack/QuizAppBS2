@@ -35,6 +35,7 @@ public class HighScoreEntry {
 
     @Override
     public String toString() {
+
         return Name + " - " + Score;
     }
 }
