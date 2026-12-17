@@ -27,6 +27,28 @@
         android:textSize="30sp"
         android:padding="20dp" />
 
+    <EditText
+        android:id="@+id/nameET"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="TYPE YOUR NAME?"
+        android:textSize="20dp" />
+
+
+    <Button
+        android:id="@+id/sendBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SEND"
+        android:textSize="20sp" />
+
+    <Button
+        android:id="@+id/highScoresBTN"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="VIEW HIGH SCORES"
+        android:textSize="20sp" />
+
     <Button
         android:id="@+id/EmailBTN"
         android:layout_width="wrap_content"
@@ -36,21 +58,14 @@
         android:textSize="20sp" />
 
     <Button
+        android:id="@+id/startOverBTN"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SEND"
-        android:textSize="20sp"
-        android:id="@+id/sendBTN"
-        />
+        android:text="START OVER"
+        android:textSize="20sp" />
 
 
 
-    <EditText
-        android:id="@+id/nameET"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="TYPE YOUR NAME?"
-        android:textSize="20dp" />
 
 
 </LinearLayout>

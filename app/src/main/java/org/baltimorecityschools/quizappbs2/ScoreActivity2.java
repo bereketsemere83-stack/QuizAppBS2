@@ -26,11 +26,10 @@ public class ScoreActivity2 extends AppCompatActivity {
     int score;
     String scoreMessage, name;
     Intent incomingIntent;
-    Button startOverBTN, sendBTN, retrieveBTN;
+    Button startOverBTN, sendBTN, highScoresBTN;
     EditText nameET;
     FirebaseDatabase database;
     DatabaseReference myRef;
-
 
 
     @Override
@@ -43,10 +42,8 @@ public class ScoreActivity2 extends AppCompatActivity {
         EmailBTN = (Button) findViewById(R.id.EmailBTN);
         sendBTN = (Button) findViewById(R.id.sendBTN);
         nameET = (EditText) findViewById(R.id.nameET);
-
-
-
-
+        highScoresBTN = (Button) findViewById(R.id.highScoresBTN);
+        startOverBTN = (Button) findViewById(R.id.startOverBTN);
         score = 0;
 
         incomingIntent = getIntent();
@@ -85,10 +82,33 @@ public class ScoreActivity2 extends AppCompatActivity {
 
 
 
-
-
             }
 
+        });
+
+
+        highScoresBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent intent =
+                        new Intent(ScoreActivity2.this,
+                                HighScoresActivity.class);
+
+                startActivity(intent);
+            }
+        });
+
+        startOverBTN.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent intent =
+                        new Intent(ScoreActivity2.this,
+                                MainActivity.class);
+
+                startActivity(intent);
+            }
         });
 
 
